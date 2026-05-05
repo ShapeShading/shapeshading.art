@@ -54,12 +54,22 @@ export default function Hero() {
         <p className="text-xl md:text-2xl text-slate-400 mb-4 font-light leading-relaxed">
           Immersive spatial experiences for Apple Vision Pro
         </p>
-        <p className="text-base md:text-lg text-slate-500 max-w-2xl mx-auto mb-12 leading-relaxed">
+        <p className="text-base md:text-lg text-slate-500 max-w-2xl mx-auto mb-8 leading-relaxed">
           Three open-source visionOS applications exploring the intersection of
           mathematics and spatial computing — attractors, Möbius
           transformations, ray marching, and interactive games. Not on the App
           Store. Available as source code for sideloading.
         </p>
+
+        {/* Controller tip */}
+        <div className="inline-flex items-center gap-3 px-5 py-3 rounded-2xl border border-sky-500/15 bg-sky-500/5 text-sky-300/80 text-sm mb-12 max-w-lg mx-auto">
+          <svg className="w-5 h-5 shrink-0 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M6 12h.01M10 9h.01M10 15h.01M14 12h.01M17 9v6M19.5 12h-3M4.5 9v6" />
+          </svg>
+          <span>
+            Connect a <span className="text-sky-300 font-medium">PS5 DualSense controller</span> via Bluetooth to control camera movement inside the apps.
+          </span>
+        </div>
 
         {/* Stats */}
         <div className="flex flex-wrap justify-center gap-8 mb-12">
