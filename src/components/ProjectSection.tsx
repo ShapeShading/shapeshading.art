@@ -1,5 +1,7 @@
 import { type AppProject } from "../data/projects";
 import BilibiliEmbed from "./BilibiliEmbed";
+import { useLang } from "../i18n/LangContext";
+import { ui } from "../i18n/ui";
 
 interface ProjectSectionProps {
   project: AppProject;
@@ -16,6 +18,9 @@ export default function ProjectSection({
   project,
   index,
 }: ProjectSectionProps) {
+  const { lang } = useLang();
+  const t = ui[lang];
+  const isZh = lang === "zh";
   const isEven = index % 2 === 0;
 
   return (
@@ -53,13 +58,13 @@ export default function ProjectSection({
             className="text-4xl md:text-5xl font-bold mb-4"
             style={{ color: project.accentColor }}
           >
-            {project.name}
+            {isZh ? (project.nameZh ?? project.name) : project.name}
           </h2>
           <p className="text-xl text-slate-300 mb-3 font-light">
-            {project.tagline}
+            {isZh ? (project.taglineZh ?? project.tagline) : project.tagline}
           </p>
           <p className="text-slate-400 max-w-2xl leading-relaxed">
-            {project.description}
+            {isZh ? (project.descriptionZh ?? project.description) : project.description}
           </p>
 
           <div className="mt-6 flex flex-wrap gap-4">
@@ -81,7 +86,7 @@ export default function ProjectSection({
                   clipRule="evenodd"
                 />
               </svg>
-              View Source on GitHub
+              {t.viewSource}
             </a>
           </div>
         </div>
@@ -92,7 +97,7 @@ export default function ProjectSection({
             <BilibiliEmbed
               key={video.bvid}
               bvid={video.bvid}
-              title={video.title}
+              title={isZh ? (video.titleZh ?? video.title) : video.title}
             />
           ))}
         </div>

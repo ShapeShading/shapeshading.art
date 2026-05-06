@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { useLang } from "./i18n/LangContext";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import ProjectSection from "./components/ProjectSection";
@@ -6,43 +7,39 @@ import Footer from "./components/Footer";
 import { projects } from "./data/projects";
 
 export default function App() {
+  const { lang } = useLang();
+  const isZh = lang === "zh";
+
+  const title = isZh
+    ? "形影 ShapeShading — 沉浸式 visionOS 体验"
+    : "ShapeShading — Immersive visionOS Experiences";
+  const description = isZh
+    ? "形影 ShapeShading 提供开源 visionOS 应用，探索吸引子、莫比乌斯变换、Hopf 纤维化、光线行进与空间游戏。源码发布于 GitHub，可自行安装。"
+    : "ShapeShading crafts open-source visionOS apps for Apple Vision Pro — exploring attractors, Möbius transformations, Hopf fibrations, ray marching, and spatial games. Source available on GitHub.";
+
   return (
     <>
       <Helmet>
-        <title>ShapeShading — Immersive visionOS Experiences</title>
-        <meta
-          name="description"
-          content="ShapeShading crafts open-source visionOS apps for Apple Vision Pro — exploring attractors, Möbius transformations, Hopf fibrations, ray marching, and spatial games. Source available on GitHub."
-        />
+        <html lang={lang} />
+        <title>{title}</title>
+        <meta name="description" content={description} />
         <meta
           name="keywords"
-          content="visionOS, Apple Vision Pro, spatial computing, LowLevelMesh, ray marching, Möbius transformation, Hopf fibration, open source, immersive"
+          content="visionOS, Apple Vision Pro, spatial computing, LowLevelMesh, ray marching, Möbius transformation, Hopf fibration, open source, immersive, 形影, 吸引子, 莫比乌斯变换"
         />
         <link rel="canonical" href="https://shapeshading.art" />
 
         {/* Open Graph */}
         <meta property="og:site_name" content="ShapeShading" />
-        <meta
-          property="og:title"
-          content="ShapeShading — Immersive visionOS Experiences"
-        />
-        <meta
-          property="og:description"
-          content="Open-source visionOS apps exploring the intersection of mathematics and spatial computing."
-        />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://shapeshading.art" />
 
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content="ShapeShading — Immersive visionOS Experiences"
-        />
-        <meta
-          name="twitter:description"
-          content="Open-source visionOS apps exploring attractors, Möbius transforms, ray marching and more."
-        />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
 
         {/* Structured Data */}
         <script type="application/ld+json">
@@ -50,6 +47,7 @@ export default function App() {
             "@context": "https://schema.org",
             "@type": "WebSite",
             name: "ShapeShading",
+            alternateName: "形影",
             url: "https://shapeshading.art",
             description:
               "Open-source visionOS applications for Apple Vision Pro exploring mathematical visualization and spatial computing.",
