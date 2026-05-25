@@ -118,6 +118,11 @@ export const projects: AppProject[] = [
     accentColor: "#38bdf8",
     videos: [
       {
+        title: "VR RayMarching: more demos",
+        titleZh: "VR 光线行进更多精美图案",
+        bvid: "BV1htGH62EiV",
+      },
+      {
         title: "Ray Marching Visuals",
         titleZh: "光线行进精美图案",
         bvid: "BV1KdReBLEpj",

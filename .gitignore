@@ -18,3 +18,5 @@ dist
 
 #!.yarn/cache
 .pnp.*
+
+.DS_Store
